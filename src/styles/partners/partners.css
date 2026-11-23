@@ -164,10 +164,9 @@ body.partners-page {
 }
 
 .strategic-partners-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(16px, 3vw, 42px);
     max-width: 1120px;
     margin: 0 auto;
 }
@@ -175,7 +174,7 @@ body.partners-page {
 .partner-card {
     opacity: 0;
     transform: translateY(28px);
-    transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.7s ease, border-color 0.25s ease, color 0.25s ease;
+    transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.7s ease, border-color 0.25s ease, background-color 0.25s ease, translate 0.25s ease;
 }
 
 .partner-card.visible {
@@ -183,33 +182,11 @@ body.partners-page {
     transform: translateY(0);
 }
 
-.partner-card-large {
-    flex: 1 1 240px;
-    max-width: 260px;
-    min-height: 176px;
-    padding: 26px 22px;
-    border: 1px solid var(--partners-line);
-    background: #fff;
-    text-align: center;
-}
-
-.partner-card-large:hover {
-    border-color: rgba(184, 154, 114, 0.42);
-}
-
 .logo-box {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 72px;
-    margin-bottom: 18px;
-}
-
-.logo-box img.dark-logo {
-    max-width: 190px;
-    max-height: 58px;
-    filter: brightness(0);
-    opacity: 0.88;
+    width: 100%;
 }
 
 .partner-info p {
@@ -291,7 +268,7 @@ body.partners-page {
 .brands-chip-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 0 clamp(16px, 3vw, 42px);
     max-width: 1120px;
     margin: 0 auto;
 }
@@ -300,31 +277,45 @@ body.partners-page {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
+    gap: 0 clamp(10px, 2.25vw, 32px);
+    padding: 0 8px;
+    border-block: 1px solid var(--partners-line);
 }
 
 .brand-filter {
-    min-height: 44px;
-    padding: 10px 16px;
-    border: 1px solid var(--partners-line);
-    border-radius: 0;
-    background: #fff;
-    color: var(--partners-ink);
+    position: relative;
+    min-height: 50px;
+    padding: 10px 3px;
+    border: 0;
+    background: transparent;
+    color: var(--partners-muted);
     font: inherit;
-    font-size: 0.86rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     line-height: 1.4;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
 }
 
-.brand-filter:hover {
-    border-color: var(--partners-gold);
+.brand-filter::after {
+    position: absolute;
+    inset: auto 3px -1px;
+    height: 2px;
+    background: var(--partners-gold);
+    content: "";
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
 }
 
+.brand-filter:hover,
 .brand-filter[aria-pressed="true"] {
-    background: var(--partners-ink);
-    border-color: var(--partners-ink);
-    color: #fff;
+    color: var(--partners-ink);
+}
+
+.brand-filter[aria-pressed="true"]::after {
+    transform: scaleX(1);
 }
 
 .brand-filter:focus-visible {
@@ -341,40 +332,64 @@ body.partners-page {
 }
 
 .brands-count {
-    margin: 24px 0;
+    margin: 22px 0 14px;
     color: var(--partners-muted);
-    font-size: 0.86rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
 }
 
 .brand-chip[hidden] {
     display: none;
 }
 
-.brand-chip {
+.brand-chip,
+.partner-card-large {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 176px;
+    min-height: 188px;
     min-width: 0;
-    gap: 16px;
-    padding: 26px 22px;
-    border: 1px solid var(--partners-line);
-    background: #fff;
-    color: rgba(23, 23, 23, 0.72);
-    font-size: clamp(1rem, 1.1vw, 1.16rem);
-    font-weight: 500;
-    line-height: 1.4;
+    gap: 20px;
+    padding: 32px 16px;
+    border-top: 1px solid var(--partners-line);
     text-align: center;
     text-decoration: none;
-    transition: color 0.25s ease, transform 0.25s ease;
 }
 
-.brand-card-name {
+.brand-chip {
+    transition: border-color 0.25s ease, background-color 0.25s ease, translate 0.25s ease;
+}
+
+.brand-chip::after,
+.partner-card-large::after {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    width: 9px;
+    height: 9px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
     color: var(--partners-ink);
-    font-size: 1.08rem;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+    content: "";
+    opacity: 0;
+    transform: translate(-3px, 3px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.brand-card-logo {
+    display: block;
+    width: min(100%, 148px);
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand-card-logo-light {
+    filter: brightness(0.12);
 }
 
 .brand-card-description {
@@ -384,15 +399,23 @@ body.partners-page {
     line-height: 1.62;
 }
 
-.brand-chip:focus-visible {
+.brand-chip:focus-visible,
+.partner-card-large:focus-visible {
     outline: 2px solid var(--partners-gold);
     outline-offset: 4px;
 }
 
-.brand-chip:hover {
+.brand-chip:is(:hover, :focus-visible),
+.partner-card-large:is(:hover, :focus-visible) {
     border-color: var(--partners-gold);
-    color: var(--partners-gold);
-    transform: translateY(-2px);
+    background-color: #f7f4ef;
+    translate: 0 -2px;
+}
+
+.brand-chip:is(:hover, :focus-visible)::after,
+.partner-card-large:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translate(0);
 }
 
 .brands-empty {
@@ -412,7 +435,8 @@ body.partners-page {
 }
 
 @media (max-width: 900px) {
-    .brands-chip-grid {
+    .brands-chip-grid,
+    .strategic-partners-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .partners-hero {
@@ -431,14 +455,6 @@ body.partners-page {
         padding-top: 30px;
     }
 
-    .strategic-partners-grid {
-        gap: 14px;
-    }
-
-    .partner-card-large {
-        flex-basis: min(100%, 320px);
-        max-width: 320px;
-    }
 }
 
 @media (max-width: 640px) {
@@ -446,8 +462,43 @@ body.partners-page {
         font-size: clamp(2rem, 12vw, 3.2rem);
     }
 
-    .brands-chip-grid {
-        grid-template-columns: 1fr;
+    .brand-chip,
+    .partner-card-large {
+        min-height: 170px;
         gap: 14px;
+        padding: 24px 10px;
+    }
+
+    .brand-card-logo {
+        height: 38px;
+    }
+
+    .brand-card-description,
+    .partner-info p {
+        font-size: 0.86rem;
+    }
+
+    .brand-filters {
+        gap: 0 16px;
+    }
+
+    .brand-filter {
+        min-height: 44px;
+        font-size: 0.67rem;
+    }
+
+    .brand-filter::after {
+        bottom: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partner-card,
+    .brand-chip,
+    .brand-filter,
+    .brand-filter::after,
+    .brand-chip::after,
+    .partner-card-large::after {
+        transition: none;
     }
 }

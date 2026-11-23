@@ -6,7 +6,24 @@
     <title>Proiecte | Workspace Studio</title>
     
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="proiecte.css">
+    <link rel="stylesheet" href="proiecte.css?v=20261123-logo-backgrounds">
+    <style>
+        .discover-logo-editorial-tiriac {
+            filter: url(#project-logo-tiriac);
+        }
+
+        .discover-logo-editorial-isho {
+            filter: url(#project-logo-isho);
+        }
+
+        .discover-logo-editorial-tmf {
+            filter: url(#project-logo-tmf);
+        }
+
+        .discover-logo-editorial-swixx {
+            filter: url(#project-logo-swixx);
+        }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;600;800&family=Playfair+Display:italic,wght@400;700&display=swap" rel="stylesheet">
 </head>
     <body class="projects-page">
@@ -80,6 +97,24 @@
             </div>
         </div>
 
+        <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+            <defs>
+                <filter id="project-logo-tiriac" color-interpolation-filters="sRGB">
+                    <feColorMatrix result="logo-mask" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   6 0 0 0 -0.47" />
+                    <feComposite in="SourceGraphic" in2="logo-mask" operator="in" />
+                </filter>
+                <filter id="project-logo-isho" color-interpolation-filters="sRGB">
+                    <feColorMatrix result="logo-mask" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   6 0 0 0 -0.59" />
+                    <feComposite in="SourceGraphic" in2="logo-mask" operator="in" />
+                </filter>
+                <filter id="project-logo-tmf" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.88   0 0 0 0 0.15   0 0 0 0 0.12   0 6 0 0 -4.4" />
+                </filter>
+                <filter id="project-logo-swixx" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.89   0 0 0 0 0.03   0 0 0 0 0.17   0 4 0 0 -2.3" />
+                </filter>
+            </defs>
+        </svg>
         <div id="projects-root"></div>
 
         <script src="../cms/cms.js"></script>
@@ -87,8 +122,9 @@
         <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
         <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
         <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
-        <script type="text/babel" src="ProjectsScene.jsx?v=20261022-loreal"></script>
-        <script src="projects-fallback.js?v=20261022-loreal"></script>
+        <script><!--@include {"file":"content/projects/logos.js"} --></script>
+        <script type="text/babel" src="ProjectsScene.jsx?v=20261123-logo-backgrounds"></script>
+        <script src="projects-fallback.js?v=20261123-logo-backgrounds"></script>
         <script><!--@include {"file":"features/projects/navigation.js"} --></script>
     <script src="../menu-state.js?v=20260604-perf"></script>
 </body>

@@ -143,21 +143,26 @@
             const matches = filteredProjects();
             const visible = matches.slice(0, state.visibleCount);
 
-            gridEl.innerHTML = visible.map((project) => `
-                <article class="project-card-editorial">
-                    <a href="${escapeHtml(project.link)}" class="block no-underline">
-                        <div class="img-container-editorial">
-                            <div class="discover-badge-editorial"><span>View Project</span></div>
-                            <img src="${escapeHtml(project.img)}" alt="${escapeHtml(project.title)}" class="img-editorial" loading="lazy">
-                        </div>
-                        <div class="content-editorial">
-                            <span class="cat-tag-editorial">${escapeHtml(project.cat)}</span>
-                            <h3 class="title-editorial">${escapeHtml(project.title)}</h3>
-                            <div class="hover-line-zen"></div>
-                        </div>
-                    </a>
-                </article>
-            `).join("");
+            gridEl.innerHTML = visible.map((project) => {
+                const logo = getProjectLogo(project.title);
+                return `
+                    <article class="project-card-editorial">
+                        <a href="${escapeHtml(project.link)}" class="block no-underline">
+                            <div class="img-container-editorial">
+                                <div class="discover-badge-editorial${logo?.badgeClass || ""}">
+                                    ${logo ? `<img src="${logo.src}" alt="${escapeHtml(logo.alt)}" class="${logo.imageClass}">` : "<span>View Project</span>"}
+                                </div>
+                                <img src="${escapeHtml(project.img)}" alt="${escapeHtml(project.title)}" class="img-editorial" loading="lazy">
+                            </div>
+                            <div class="content-editorial">
+                                <span class="cat-tag-editorial">${escapeHtml(project.cat)}</span>
+                                <h3 class="title-editorial">${escapeHtml(project.title)}</h3>
+                                <div class="hover-line-zen"></div>
+                            </div>
+                        </a>
+                    </article>
+                `;
+            }).join("");
 
             loadWrap.style.display = state.visibleCount < matches.length ? "block" : "none";
         }
@@ -189,7 +194,7 @@
     window.WorkspaceProjectsFallback = function () {
         if (root.children.length) return;
 
-        fetch("ProjectsScene.jsx?v=20261022-loreal", { cache: "no-cache" })
+        fetch("ProjectsScene.jsx?v=20261123-logo-backgrounds", { cache: "no-cache" })
             .then((response) => {
                 if (!response.ok) throw new Error(`Projects scene could not be loaded: ${response.status}`);
                 return response.text();
