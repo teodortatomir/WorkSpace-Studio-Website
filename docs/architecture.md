@@ -51,6 +51,14 @@ specificate în `config/build.json`.
 
 ### Componente și layouturi
 
+Build-ul generează variantele `/ro/` și `/en/` ale paginilor, cu aceleași
+stiluri și resurse media. Rădăcina site-ului deschide limba setată în
+`config/build.json`. Traducerile românești se află în
+`src/content/locales/ro.json`. Cheile sunt textele din sursa engleză.
+Pentru un șir de interfață în JavaScript care nu este într-un câmp editorial,
+folosește comentariul `/* i18n */` înaintea șirului. Asocierea dintre URL-urile
+publice și fișierele sursă se află în `scripts/lib/localization.mjs`.
+
 Componentele comune se află în `src/components/`. Layouturile din `src/layouts/`
 definesc structura unei familii de pagini și primesc parametri precum titlul,
 limba sau calea către conținut.
@@ -88,7 +96,7 @@ Editează componenta sau familia potrivită și verifică paginile care o folose
 ### Conținut și media
 
 - `src/content/projects/catalog.js` — catalogul proiectelor folosit de galerie;
-- `src/content/entries/` — datele articolelor Insights și de ergonomie;
+- `src/content/entries/` — datele articolelor Insights;
 - `src/content/press/` — conținutul comunicatelor de presă;
 - `src/pages/projects/` — conținutul paginilor individuale de proiect.
 

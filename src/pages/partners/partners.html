@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Partners | Workspace Studio</title>
     <link rel="stylesheet" href="../style.css"> 
-    <link rel="stylesheet" href="partners.css?v=20261123-portfolio-layout">
+    <link rel="stylesheet" href="partners.css?v=20261207-search-order">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;800&family=Playfair+Display:italic,wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body class="partners-page">
@@ -120,14 +120,8 @@
             <div class="container">
                 <div class="brands-panel">
                     <div class="brands-panel-top">
-                        <div>
-                            <span class="category-tag">Full Portfolio</span>
-                            <h2 class="brands-title">The wider ecosystem</h2>
-                        </div>
-                        <label class="brand-search-wrap" for="brandSearch">
-                            <span class="search-label">Search brands</span>
-                            <input id="brandSearch" class="brand-search-input" type="search" placeholder="Type a brand name...">
-                        </label>
+                        <span class="category-tag">Full Portfolio</span>
+                        <h2 class="brands-title">The wider ecosystem</h2>
                     </div>
 
                     <div class="brand-filters" role="group" aria-label="Filter brands by category">
@@ -141,6 +135,10 @@
                         <button type="button" class="brand-filter" data-category="outdoor" aria-pressed="false" aria-controls="brandGrid">Outdoor</button>
                     </div>
                     <p class="brand-category-description" id="brandCategoryDescription" aria-live="polite" aria-atomic="true" hidden></p>
+                    <label class="brand-search-wrap" for="brandSearch">
+                        <span class="search-label">Search brands</span>
+                        <input id="brandSearch" class="brand-search-input" type="search" placeholder="Type a brand name...">
+                    </label>
                     <p class="brands-count" id="brandsCount" role="status" aria-live="polite" aria-atomic="true"></p>
 
                     <div class="brands-chip-grid" id="brandGrid">

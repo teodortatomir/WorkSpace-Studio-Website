@@ -282,22 +282,15 @@ body.furniture-page {
     text-align: center;
 }
 
-.furniture-brand-card-light {
-    background: #fff;
-}
-
 .furniture-brand-card img {
     display: block;
     max-width: min(170px, 86%);
     max-height: 54px;
     object-fit: contain;
-    filter: invert(1);
-    opacity: 0.84;
 }
 
 .furniture-brand-card-light img {
-    filter: invert(1);
-    opacity: 0.84;
+    filter: brightness(0.12);
 }
 
 .furniture-brand-card span {

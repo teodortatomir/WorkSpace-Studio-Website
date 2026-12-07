@@ -30,6 +30,7 @@ if (menuOpen && menuClose && menuOverlay) {
 
     menuItems.forEach(item => {
         item.addEventListener('mouseenter', () => {
+            if (item.closest(".has-state-panel")) return;
             const targetId = item.getAttribute('data-target');
             allImages.forEach(img => img.classList.remove('active'));
             const targetImg = document.getElementById(targetId);

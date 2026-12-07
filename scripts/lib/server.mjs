@@ -19,14 +19,22 @@ export function createStaticServer(directory) {
         response.writeHead(405, { Allow: 'GET, HEAD' }).end();
         return;
       }
-      const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      const requestUrl = new URL(request.url, 'http://localhost');
+      const pathname = decodeURIComponent(requestUrl.pathname);
       let file = path.resolve(root, '.' + pathname);
       if (file !== root && !file.startsWith(root + path.sep)) {
         response.writeHead(403).end('Forbidden');
         return;
       }
       let info = await stat(file);
-      if (info.isDirectory()) { file = path.join(file, 'index.html'); info = await stat(file); }
+      if (info.isDirectory()) {
+        file = path.join(file, 'index.html');
+        info = await stat(file);
+        if (!pathname.endsWith('/')) {
+          response.writeHead(308, { Location: requestUrl.pathname + '/' + requestUrl.search }).end();
+          return;
+        }
+      }
       if (!info.isFile()) { response.writeHead(404).end('Not found'); return; }
       const headers = {
         'Content-Type': types[path.extname(file).toLowerCase()] || 'application/octet-stream',

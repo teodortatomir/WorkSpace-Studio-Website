@@ -1,6 +1,7 @@
 (function () {
     const root = document.getElementById("projects-root");
     if (!root) return;
+    const sceneUrl = new URL("ProjectsScene.jsx?v=20261123-logo-backgrounds", document.currentScript.src);
 
     const escapeHtml = (value) => String(value || "")
         .replace(/&/g, "&amp;")
@@ -19,9 +20,9 @@
 
     function extractProjectsData(source) {
         const startMarker = "const projectsData = [";
-        const endMarker = "];\n\nconst customProjectsData";
+        const endMarker = /^\];\s*const customProjectsData\b/m;
         const start = source.indexOf(startMarker);
-        const end = source.indexOf(endMarker);
+        const end = source.search(endMarker);
 
         if (start === -1 || end === -1 || end <= start) {
             throw new Error("Projects data block was not found.");
@@ -134,7 +135,7 @@
         function renderFilters() {
             filtersEl.innerHTML = categories.map((category) => `
                 <button class="filter-link ${state.filter === category ? "active" : ""}" type="button" data-filter="${escapeHtml(category)}">
-                    ${escapeHtml(category)} <span class="count-sup">${countFor(category)}</span>
+                    ${escapeHtml(projectCategoryLabels[category])} <span class="count-sup">${countFor(category)}</span>
                 </button>
             `).join("");
         }
@@ -194,7 +195,7 @@
     window.WorkspaceProjectsFallback = function () {
         if (root.children.length) return;
 
-        fetch("ProjectsScene.jsx?v=20261123-logo-backgrounds", { cache: "no-cache" })
+        fetch(sceneUrl, { cache: "no-cache" })
             .then((response) => {
                 if (!response.ok) throw new Error(`Projects scene could not be loaded: ${response.status}`);
                 return response.text();

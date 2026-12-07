@@ -9,6 +9,7 @@
         menuClose?.addEventListener("click", () => menuOverlay?.classList.remove("active"));
         menuItems.forEach((item) => {
             item.addEventListener("mouseenter", () => {
+                if (item.closest(".has-state-panel")) return;
                 const targetId = item.getAttribute("data-target");
                 document.querySelectorAll(".menu-visual-item, .menu-img-item").forEach((visual) => visual.classList.remove("active"));
                 document.querySelectorAll(`[data-visual-target="${targetId}"], #${targetId}`).forEach((visual) => visual.classList.add("active"));

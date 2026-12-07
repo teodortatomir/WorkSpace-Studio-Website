@@ -4,15 +4,7 @@ const menuOverlay = document.getElementById('menuOverlay');
 const menuItems = document.querySelectorAll('.menu-nav-item');
 const menuLinks = document.querySelectorAll('.menu-nav-item a');
 const allVisuals = document.querySelectorAll('.menu-visual-item');
-const hubCards = Array.from(document.querySelectorAll('.hub-story-card'));
-const filterButtons = document.querySelectorAll('.hub-chip');
-const loadMoreButton = document.getElementById('hubLoadMore');
-const scrollRevealItems = document.querySelectorAll(
-    '.hub-intro-copy, .ergo-editorial-centered, .ergo-proof-grid article, .hub-chip-row'
-);
-const pageSize = 8;
-let activeFilter = 'physical';
-let visibleLimit = pageSize;
+const scrollRevealItems = document.querySelectorAll('.ergo-editorial-centered, .ergo-proof-grid article');
 
 document.querySelectorAll('.menu-img-item').forEach(img => {
     const loader = new Image();
@@ -31,6 +23,7 @@ menuClose?.addEventListener('click', () => {
 
 menuItems.forEach(item => {
     item.addEventListener('mouseenter', () => {
+        if (item.closest(".has-state-panel")) return;
         const targetId = item.getAttribute('data-target');
         allVisuals.forEach(visual => visual.classList.remove('active'));
         document.querySelectorAll(`[data-visual-target="${targetId}"]`).forEach(visual => visual.classList.add('active'));
@@ -113,45 +106,3 @@ if (reducedMotion) {
     window.addEventListener('scroll', revealPassedItems, { passive: true });
     window.addEventListener('resize', revealPassedItems);
 }
-
-hubCards.forEach((card, index) => {
-    card.dataset.index = String(index);
-});
-
-function getMatchingCards() {
-    return hubCards.filter(card => {
-        const tags = card.dataset.tags || '';
-        return tags.split(/\s+/).includes(activeFilter);
-    });
-}
-
-function renderHubCards() {
-    const matchingCards = getMatchingCards();
-
-    hubCards.forEach(card => {
-        const match = matchingCards.includes(card);
-        const visibleIndex = matchingCards.indexOf(card);
-        card.classList.toggle('is-hidden', !match || visibleIndex >= visibleLimit);
-    });
-
-    loadMoreButton?.classList.toggle('is-hidden', matchingCards.length <= visibleLimit);
-}
-
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter || 'physical';
-        visibleLimit = pageSize;
-
-        filterButtons.forEach(entry => entry.classList.remove('is-active'));
-        button.classList.add('is-active');
-
-        renderHubCards();
-    });
-});
-
-loadMoreButton?.addEventListener('click', () => {
-    visibleLimit += pageSize;
-    renderHubCards();
-});
-
-renderHubCards();

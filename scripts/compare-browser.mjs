@@ -19,7 +19,7 @@ const chromePath = process.env.CHROME_PATH || (process.platform === 'darwin'
 const routes = process.env.BROWSER_ROUTES?.split(',') || [
   'index.html', 'about/about.html', 'our-services/design-services.html',
   'projects-scene/proiecte.html', 'projects/Adobe/adobe.html',
-  'ergonomics-specialists/articles/sit-stand-move-repeat.html',
+  'insights/articles/aeron-chair-moma.html',
   'insights/articles/aeron-chair-moma.html',
   'insights/press/workspace-studio-27-milioane-2024.html',
   'contact/contact.html', 'services/index.html',

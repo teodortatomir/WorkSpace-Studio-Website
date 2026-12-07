@@ -17,6 +17,7 @@ menuClose?.addEventListener("click", () => {
 
 menuItems.forEach((item) => {
     item.addEventListener("mouseenter", () => {
+        if (item.closest(".has-state-panel")) return;
         const targetId = item.getAttribute("data-target");
         allVisuals.forEach((visual) => visual.classList.remove("active"));
         document.querySelectorAll(`[data-visual-target="${targetId}"]`).forEach((visual) => visual.classList.add("active"));

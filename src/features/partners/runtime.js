@@ -16,13 +16,13 @@
         const brandsCount = document.getElementById('brandsCount');
         const brandCategoryDescription = document.getElementById('brandCategoryDescription');
         const categoryDescriptions = {
-            furniture: 'Chairs, tables, desks, sofas and storage.',
-            acoustics: 'Acoustic panels, booths, dividers and other products specifically designed for acoustics.',
-            'architectural-products': 'Walls, doors, ceilings and architectural systems.',
-            'flooring-surfaces': 'Carpeting, rugs, flooring, wallpaper and surface finishes.',
-            lighting: 'Own-brand lighting collections.',
-            'accessories-technology': 'Accessories, monitor arms, power supply, cable management, signage and recycling solutions.',
-            outdoor: 'Dedicated outdoor collections.'
+            furniture: /* i18n */ 'Chairs, tables, desks, sofas and storage.',
+            acoustics: /* i18n */ 'Acoustic panels, booths, dividers and other products specifically designed for acoustics.',
+            'architectural-products': /* i18n */ 'Walls, doors, ceilings and architectural systems.',
+            'flooring-surfaces': /* i18n */ 'Carpeting, rugs, flooring, wallpaper and surface finishes.',
+            lighting: /* i18n */ 'Own-brand lighting collections.',
+            'accessories-technology': /* i18n */ 'Accessories, monitor arms, power supply, cable management, signage and recycling solutions.',
+            outdoor: /* i18n */ 'Dedicated outdoor collections.'
         };
         let activeCategory = 'all';
 
@@ -42,7 +42,7 @@
             brandsEmpty.hidden = visibleCount !== 0;
             brandCategoryDescription.textContent = categoryDescriptions[activeCategory] || '';
             brandCategoryDescription.hidden = activeCategory === 'all';
-            brandsCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'brand' : 'brands'}`;
+            brandsCount.textContent = `${visibleCount} ${visibleCount === 1 ? /* i18n */ 'brand' : /* i18n */ 'brands'}`;
         }
 
         brandFilters.forEach(button => {
@@ -57,5 +57,8 @@
 
         brandSearch.addEventListener('input', filterBrands);
         brandSearch.addEventListener('search', filterBrands);
-        filterBrands();
-    
+        const searchParams = new URLSearchParams(location.search);
+        brandSearch.value = searchParams.get('brand') ?? brandSearch.value;
+        const initialFilter = brandFilters.find(button => button.dataset.category === searchParams.get('category'));
+        if (initialFilter) initialFilter.click();
+        else filterBrands();

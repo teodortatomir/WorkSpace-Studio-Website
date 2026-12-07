@@ -24,6 +24,7 @@ if (menuOpen && menuClose && menuOverlay) {
 
   menuItems.forEach(({{itemArgs}}) => {
     item.addEventListener("mouseenter", () => {
+      if (item.closest(".has-state-panel")) return;
       allVisuals.forEach((visual) => visual.classList.remove("active"));
       const target = item.getAttribute("data-target");
       document.querySelectorAll(`.menu-visual-item[data-visual-target="${target}"]`).forEach((visual) => {

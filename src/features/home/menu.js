@@ -40,6 +40,7 @@
 
         menuItems.forEach(item => {
             item.addEventListener('mouseenter', () => {
+                if (item.closest(".has-state-panel")) return;
                 const targetId = item.getAttribute('data-target');
                 
                 allVisuals.forEach(visual => visual.classList.remove('active'));

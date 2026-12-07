@@ -492,7 +492,7 @@ body .navbar.main-nav.{{project}}-nav .turnkey-txt { color: #3f5f59 !important; 
 }
 
 .story-lens-problem-panel::before {
-    content: "THE PROBLEM";
+    content: var(--project-problem-label, "THE PROBLEM");
     display: block;
     color: var(--{{project}}-gold);
     font-size: 11px;
@@ -503,7 +503,7 @@ body .navbar.main-nav.{{project}}-nav .turnkey-txt { color: #3f5f59 !important; 
 }
 
 .story-lens-solution-panel::before {
-    content: "THE SOLUTION";
+    content: var(--project-solution-label, "THE SOLUTION");
     display: block;
     color: var(--{{project}}-gold);
     font-size: 11px;
@@ -991,11 +991,11 @@ body.{{project}}-lightbox-open {
     }
 
     .story-lens-problem-panel::before {
-        content: "THE PROBLEM";
+        content: var(--project-problem-label, "THE PROBLEM");
     }
 
     .story-lens-solution-panel::before {
-        content: "THE SOLUTION";
+        content: var(--project-solution-label, "THE SOLUTION");
     }
 
     .story-lens-panel p {

@@ -33,6 +33,7 @@ if (menuOpen && menuClose && menuOverlay) {
 
     menuItems.forEach(item => {
         item.addEventListener('mouseenter', () => {
+            if (item.closest(".has-state-panel")) return;
             const targetId = item.getAttribute('data-target');
             allVisuals.forEach(visual => visual.classList.remove('active'));
             document.querySelectorAll(`[data-visual-target="${targetId}"]`).forEach(visual => visual.classList.add('active'));
@@ -340,6 +341,7 @@ const pressTranslations = {
 };
 
 function renderPressTranslation() {
+    if (document.documentElement.lang === 'ro') return;
     const fileName = window.location.pathname.split('/').pop();
     const entry = pressTranslations[fileName];
     if (!entry) return;
@@ -351,7 +353,6 @@ function renderPressTranslation() {
     const backLinks = document.querySelectorAll('.press-sidebar a');
     const nextLinks = document.querySelectorAll('.press-next a');
 
-    document.documentElement.lang = 'en';
     document.title = `${entry.title} | Press Release | Workspace Studio`;
     if (meta) meta.textContent = entry.meta;
     if (title) title.textContent = entry.title;

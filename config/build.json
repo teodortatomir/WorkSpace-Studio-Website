@@ -1,6 +1,12 @@
 {
   "output": "dist",
   "public": "public",
+  "search": true,
+  "localization": {
+    "origin": "https://www.workspaces.ro",
+    "defaultLocale": "ro",
+    "translations": "content/locales/ro.json"
+  },
   "sources": [
     { "directory": "src/pages", "extensions": [".html"] },
     { "directory": "src/styles", "extensions": [".css"] },

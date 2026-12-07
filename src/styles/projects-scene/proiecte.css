@@ -626,6 +626,18 @@ body.projects-page .project-card-editorial:has(.logo-badge-editorial):focus-with
     max-height: 118px;
 }
 
+.logo-badge-editorial:has(.discover-logo-editorial-large) {
+    width: min(74%, 230px);
+}
+
+.discover-logo-editorial-large {
+    max-height: 132px;
+}
+
+.discover-logo-editorial-extra-large {
+    max-height: 150px;
+}
+
 .logo-badge-white-matte {
     mix-blend-mode: multiply;
     filter: blur(8px);

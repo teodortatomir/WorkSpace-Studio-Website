@@ -3,6 +3,8 @@ import { readFile, readdir, mkdir, rm, copyFile, open, mkdtemp, rename } from 'n
 import { setTimeout as delay } from 'node:timers/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { localizeEntries } from './localization.mjs';
+import { buildSiteSearch } from './site-search.mjs';
 
 export const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
 const includePattern = /<!--@include ([^\r\n]+?) -->/g;
@@ -126,6 +128,16 @@ async function buildUnlocked(root) {
   // Render before touching dist: a broken include must not erase a working build.
   for (const entry of entries.values()) {
     if (entry.source) entry.text = await render(entry.source);
+  }
+  if (config.localization) {
+    const translations = JSON.parse(await readFile(resolveInside(sourceRoot, config.localization.translations), 'utf8'));
+    for (const [file, text] of localizeEntries(entries, { ...config.localization, translations })) {
+      if (entries.has(file) && entries.get(file).source && file.endsWith('.html')) entries.get(file).text = text;
+      else reserve(file, { text });
+    }
+  }
+  if (config.search) {
+    for (const [file, text] of buildSiteSearch(entries)) reserve(file, { text });
   }
   const staging = await mkdtemp(path.join(root, '.dist-build-'));
   const previous = staging + '-previous';

@@ -28,6 +28,7 @@
 
 {{indent}}menuItems.forEach(item => {
 {{indent}}    item.addEventListener('mouseenter', () => {
+{{indent}}        if (item.closest(".has-state-panel")) return;
 {{indent}}        const targetId = item.getAttribute('data-target');
 {{indent}}        allVisuals.forEach(visual => visual.classList.remove('active'));
 {{indent}}        document.querySelectorAll(`[data-visual-target="${targetId}"]`).forEach(visual => visual.classList.add('active'));

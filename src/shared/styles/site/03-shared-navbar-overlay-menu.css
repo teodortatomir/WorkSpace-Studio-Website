@@ -345,7 +345,7 @@
 .menu-nav-item {
     position: static;
     display: block;
-    margin: 8px 0;
+    margin: 10px 0;
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.03);
 }
@@ -355,20 +355,20 @@
     color: #2d2a26;
     font-size: clamp(1.2rem, 2.5vw, 2.2rem);
     font-weight: 300;
+    line-height: 1.14;
     letter-spacing: -0.5px;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease;
 }
 
 .menu-subnav-toggle {
     display: none;
 }
 
-.menu-nav-item:hover > a,
+.menu-right-links:not(.has-state-panel) .menu-nav-item:hover > a,
 .menu-nav-item:focus-within > a,
 .menu-nav-item.is-active > a {
     color: var(--accent-warm);
-    transform: translateX(15px);
 }
 
 .menu-subnav {
@@ -448,7 +448,7 @@
     gap: 10px;
     width: 100%;
     max-width: 100%;
-    margin: 7px 0;
+    padding-block: 7px;
     color: #2d2a26;
     font-size: clamp(0.88rem, 0.92vw, 1.02rem);
     font-weight: 500;
@@ -460,10 +460,10 @@
 
 .menu-subnav a::before,
 .menu-subnav-panel a::before {
-    content: "↗";
-    color: currentColor;
-    font-size: 0.9em;
-    line-height: 1;
+    content: "";
+    flex: 0 0 11px;
+    height: 1px;
+    background: var(--accent-warm);
 }
 
 .menu-subnav a:hover,

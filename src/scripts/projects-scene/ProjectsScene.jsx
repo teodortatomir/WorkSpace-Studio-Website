@@ -122,7 +122,7 @@ function ProjectsScene() {
                     <div className="filter-bar-editorial">
                         {categories.map(cat => (
                             <button key={cat} onClick={() => { setFilter(cat); setVisibleCount(9); }} className={`filter-link ${filter === cat ? 'active' : ''}`}>
-                                {cat} <span className="count-sup">{getCount(cat)}</span>
+                                {projectCategoryLabels[cat]} <span className="count-sup">{getCount(cat)}</span>
                             </button>
                         ))}
                     </div>

@@ -103,6 +103,9 @@
         const submenuItems = items.filter((item) => item.querySelector(".menu-subnav"));
         const panel = document.createElement("div");
         const mobileQuery = window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)");
+        const overlay = menu.closest(".menu-overlay");
+        const visuals = overlay?.querySelectorAll(".menu-visual-item, .menu-img-item") ?? [];
+        let activeItem;
 
         panel.className = "menu-subnav-panel";
         panel.setAttribute("aria-live", "polite");
@@ -134,37 +137,44 @@
         };
 
         const activateItem = (item) => {
-            if (!item) return;
+            if (!item || item === activeItem) return;
+            activeItem = item;
             const submenu = item.querySelector(".menu-subnav");
             items.forEach((entry) => entry.classList.remove("is-active"));
             item.classList.add("is-active");
-            if (!submenu) {
-                panel.innerHTML = "";
-                panel.classList.remove("is-visible");
-                panel.style.opacity = "0";
-                panel.style.pointerEvents = "none";
-                panel.style.transform = "translateX(14px)";
-                return;
+            if (item.dataset.target) {
+                visuals.forEach((visual) => {
+                    visual.classList.toggle("active", visual.dataset.visualTarget === item.dataset.target ||
+                        visual.id === item.dataset.target);
+                });
             }
-            panel.innerHTML = submenu.innerHTML;
-            panel.classList.add("is-visible");
-            panel.style.opacity = "1";
-            panel.style.pointerEvents = "auto";
-            panel.style.transform = "translateX(0)";
+            panel.innerHTML = submenu?.innerHTML ?? "";
+            panel.classList.toggle("is-visible", Boolean(submenu));
         };
 
         menu.addEventListener("pointerover", (event) => {
             if (mobileQuery.matches) return;
-            const item = event.target.closest(".menu-nav-item");
-            if (!item || !menu.contains(item)) return;
-            activateItem(item);
+            const link = event.target.closest(".menu-nav-item > a");
+            if (link) activateItem(link.parentElement);
         });
 
         menu.addEventListener("focusin", (event) => {
             if (mobileQuery.matches) return;
             const item = event.target.closest(".menu-nav-item");
-            if (!item || !menu.contains(item)) return;
             activateItem(item);
+        });
+
+        menu.addEventListener("keydown", (event) => {
+            if (mobileQuery.matches) return;
+            if (event.key === "ArrowRight" && event.target === activeItem?.querySelector(":scope > a")) {
+                const firstLink = panel.querySelector("a");
+                if (!firstLink) return;
+                event.preventDefault();
+                firstLink.focus();
+            } else if (event.key === "ArrowLeft" && panel.contains(event.target)) {
+                event.preventDefault();
+                activeItem?.querySelector(":scope > a")?.focus();
+            }
         });
 
         const toggleMobileSubmenu = (item) => {
@@ -190,16 +200,13 @@
                 event.stopPropagation();
                 toggleMobileSubmenu(parentLink.closest(".menu-nav-item"));
             }
-        });
+        }, { capture: true });
 
-        if (!submenuItems.some((item) => item.classList.contains("is-active"))) {
-            activateItem(submenuItems[0]);
-        }
+        activateItem(submenuItems.find((item) => item.classList.contains("is-active")) ?? submenuItems[0]);
 
         panel.addEventListener("click", (event) => {
             const link = event.target.closest("a");
             if (!link) return;
-            const overlay = menu.closest(".menu-overlay");
             overlay?.classList.remove("active");
             document.body.style.overflow = "";
         });
