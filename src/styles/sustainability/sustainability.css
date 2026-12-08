@@ -195,7 +195,7 @@ body.sustainability-page {
     width: 100%;
     height: clamp(360px, 48vh, 560px);
     object-fit: cover;
-    object-position: center;
+    object-position: center 36%;
 }
 
 .sustainability-cta-section {
@@ -341,12 +341,13 @@ body.sustainability-page {
     }
 
     .sustainability-band-image {
-        width: min(100% - 32px, 1500px);
+        width: calc(100% - 32px);
         margin: 18px auto 48px;
     }
 
     .sustainability-band-image img {
-        height: clamp(240px, 42vh, 360px);
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
 
     .sustainability-cta {

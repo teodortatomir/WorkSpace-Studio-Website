@@ -19,6 +19,13 @@ const routeOverrides = {
   'contact/contact.html': ['contact/index.html', 'contact/index.html'],
   'ergonomics-specialists/index.html': ['ergonomics-performance-specialists/index.html', 'specialisti-ergonomie/index.html'],
   'our-services/furniture.html': ['office-furniture-0/index.html', 'mobilier-de-birou-0/index.html'],
+  'projects/OMVPetrom/omv-petrom.html': ['projects/omv-petrom/index.html', 'proiecte/omv-petrom/index.html'],
+  'projects/OMVPetrom/viva-cafe.html': ['projects/omv-petrom/viva-cafe/index.html', 'proiecte/omv-petrom/viva-cafe/index.html'],
+  'projects/OMVPetrom/meeting-rooms.html': ['projects/omv-petrom/meeting-rooms/index.html', 'proiecte/omv-petrom/sali-meeting-tematice/index.html'],
+  'projects/OMVPetrom/restaurant.html': ['projects/omv-petrom/restaurant/index.html', 'proiecte/omv-petrom/restaurant/index.html'],
+  'projects/OMVPetrom/open-space.html': ['projects/omv-petrom/open-space/index.html', 'proiecte/omv-petrom/open-space/index.html'],
+  'projects/OMVPetrom/cinema-library.html': ['projects/omv-petrom/cinema-library/index.html', 'proiecte/omv-petrom/cinema-library/index.html'],
+  'projects/OMVPetrom/black-sea.html': ['projects/omv-petrom/black-sea/index.html', 'proiecte/omv-petrom/black-sea/index.html'],
   'projects-scene/proiecte.html': ['projects-gallery/index.html', 'galerie-proiecte/index.html'],
   'sustainability/index.html': ['sustainability/index.html', 'sustenabilitate/index.html'],
 };

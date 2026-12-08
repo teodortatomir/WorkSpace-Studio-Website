@@ -196,12 +196,6 @@
     --client-logo-scale: 0.9;
 }
 
-.home-partner-logo-panasonic {
-    --client-logo-width: min(92%, 180px);
-    --client-logo-height: 58px;
-    --client-logo-scale: 1.68;
-}
-
 .home-partner-logo-unilever {
     --client-logo-width: min(78%, 150px);
     --client-logo-height: 58px;
@@ -224,9 +218,8 @@
     --client-logo-scale: 0.68;
 }
 
-.home-partner-logo-konecta {
-    --client-logo-width: min(76%, 148px);
-    --client-logo-scale: 1.12;
+.home-partner-logo-loreal {
+    --client-logo-height: 68px;
 }
 
 .home-partner-logo-profi {

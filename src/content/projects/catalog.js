@@ -1,7 +1,7 @@
 const projectsData = [
     { id: 92, title: "Sanofi Romania", cat: "Turnkey fit-out at Equilibrium II", type: "Corporate", img: "../projects/Sanofi/sanofi-039.jpg", link: "../projects/Sanofi/sanofi.html" },
     { id: 93, title: "Thinkproject Romania", cat: "Design and fit-out at SkyTower", type: "Tech", img: "../projects/Thinkproject/thinkproject-003.jpg", link: "../projects/Thinkproject/thinkproject.html" },
-    { id: 1, title: "OMV Petrom", cat: "Corporate Campus", type: "Corporate", img: "../projects-pictures/omvpetrom.jpg", link: "#" },
+    { id: 1, title: "OMV Petrom", cat: "Corporate Campus", type: "Corporate", img: "../projects-pictures/omvpetrom.jpg", link: "../projects/OMVPetrom/omv-petrom.html" },
     { id: 2, title: "Tiriac Collection", cat: "Exclusive Automotive Gallery", type: "Exclusive", img: "../projects-pictures/tiriac-collection.jpg", link: "../projects/TiriacCollection/tiriac-collection.html" },
     { id: 3, title: "L'Oreal Romania", cat: "Beauty & Lifestyle", type: "Beauty", img: "../projects-pictures/loreal-romania.jpg", link: "../projects/LOreal/loreal.html" },
     { id: 4, title: "Tchibo", cat: "Coffee HQ", type: "Corporate", img: "../projects-pictures/tchibo.jpg", link: "../projects/Tchibo/tchibo.html" },

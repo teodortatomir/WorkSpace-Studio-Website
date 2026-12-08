@@ -34,7 +34,7 @@ const panelCopy = {
 };
 
 function categoryFor(file) {
-  if (file.startsWith('projects/')) return 'project';
+  if (/^(?:projects|proiecte)\//u.test(file)) return 'project';
   if (/^insights\/(?:articles|press)\//u.test(file)) return 'publication';
   if (/^(?:services\/|our-services\/|office-furniture-0\/|mobilier-de-birou-0\/)/u.test(file)) return 'service';
   return 'page';

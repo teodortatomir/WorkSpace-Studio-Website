@@ -40,6 +40,8 @@ function ProjectsScene() {
         }
     ];
     const [activeTab, setActiveTab] = useState(0);
+    const activeTestimonial = testimonials[activeTab];
+    const testimonialLogo = getProjectLogo(activeTestimonial.brand);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -200,10 +202,9 @@ function ProjectsScene() {
                                 exit={{ opacity: 0, y: -20 }}
                                 transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
                                 className="testimonial-content"
-                                style={{ position: 'absolute', width: '100%' }}
                             >
-                                <span className="testimonial-brand">{testimonials[activeTab].brand}</span>
-                                <p className="testimonial-quote">"{testimonials[activeTab].text}"</p>
+                                <img className="testimonial-brand" src={testimonialLogo.src} alt={activeTestimonial.brand} />
+                                <p className="testimonial-quote">"{activeTestimonial.text}"</p>
                             </motion.div>
                         </AnimatePresence>
                     </div>

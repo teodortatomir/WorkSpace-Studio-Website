@@ -264,22 +264,27 @@ body.furniture-page {
 .furniture-brand-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1px;
+    gap: 0 clamp(16px, 2.6vw, 36px);
     width: min(1280px, 100%);
     margin: 0 auto;
-    background: rgba(24, 22, 19, 0.12);
-    border: 1px solid rgba(24, 22, 19, 0.12);
 }
 
 .furniture-brand-card {
+    display: grid;
+    grid-template-rows: 54px 1fr auto;
+    justify-items: center;
+    gap: 14px;
+    padding: clamp(22px, 3vw, 36px) 6px;
+    border-top: 1px solid var(--furniture-line);
+    color: var(--furniture-ink);
+    text-align: center;
+}
+
+.furniture-brand-mark {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: clamp(92px, 7.4vw, 122px);
-    padding: 20px 24px;
-    background: #fff;
-    color: var(--furniture-ink);
-    text-align: center;
+    width: 100%;
 }
 
 .furniture-brand-card img {
@@ -293,10 +298,40 @@ body.furniture-page {
     filter: brightness(0.12);
 }
 
-.furniture-brand-card span {
+.furniture-brand-name {
     font-size: clamp(1.05rem, 1.25vw, 1.32rem);
     font-weight: 700;
     letter-spacing: 0.02em;
+}
+
+.furniture-brand-card p {
+    margin: 0;
+    color: var(--furniture-muted);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.furniture-brand-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border-bottom: 1px solid #b89a72;
+    color: #795c38;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.furniture-brand-visit:is(:hover, :focus-visible) {
+    color: var(--furniture-ink);
+    border-color: currentColor;
+}
+
+.furniture-brand-visit:focus-visible {
+    outline: 2px solid #795c38;
+    outline-offset: 3px;
 }
 
 .furniture-partners-section {
@@ -746,12 +781,13 @@ body.furniture-page {
     }
 
     .furniture-brand-card {
-        min-height: 92px;
-        padding: 18px;
+        grid-template-rows: 44px 1fr auto;
+        gap: 10px;
+        padding: 20px 4px;
     }
 
     .furniture-brand-card img {
-        max-width: 130px;
+        max-width: min(130px, 86%);
         max-height: 44px;
     }
 

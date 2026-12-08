@@ -1,7 +1,7 @@
 (function () {
     const root = document.getElementById("projects-root");
     if (!root) return;
-    const sceneUrl = new URL("ProjectsScene.jsx?v=20261123-logo-backgrounds", document.currentScript.src);
+    const sceneUrl = new URL("ProjectsScene.jsx?v=20261208-omv-petrom", document.currentScript.src);
 
     const escapeHtml = (value) => String(value || "")
         .replace(/&/g, "&amp;")
@@ -76,7 +76,7 @@
                 <section class="testimonial-slider-section">
                     <div class="testimonial-container">
                         <div class="testimonial-content">
-                            <span class="testimonial-brand">Workspace Studio</span>
+                            <img class="testimonial-brand" src="../logos/workspace-logo-darktext.svg" alt="Workspace Studio">
                             <p class="testimonial-quote">Projects delivered with attention to design, execution, schedule, and the way each workplace supports the people inside it.</p>
                         </div>
                     </div>
