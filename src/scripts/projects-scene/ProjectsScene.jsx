@@ -7,7 +7,7 @@ const customProjectsData = (window.WorkspaceCMS?.getEntriesByType("project") || 
     id: `cms-${index}-${entry.slug}`,
     title: entry.title,
     cat: entry.category || "Custom Project",
-    type: entry.projectType || "Corporate",
+    areaM2: entry.areaM2,
     img: entry.coverImage || "../projects-pictures/skytower-hero.jpg",
     link: entry.sourceLink || `../cms/entry.html?type=project&slug=${encodeURIComponent(entry.slug)}`
 }));
@@ -15,7 +15,7 @@ const customProjectsData = (window.WorkspaceCMS?.getEntriesByType("project") || 
 const allProjectsData = [...customProjectsData, ...projectsData];
 
 function ProjectsScene() {
-    const [filter, setFilter] = useState("All");
+    const [filter, setFilter] = useState(projectAreaFilters[0]);
     const [searchQuery, setSearchQuery] = useState("");
     const [visibleCount, setVisibleCount] = useState(9);
     const projectsRef = useRef(null);
@@ -76,20 +76,17 @@ function ProjectsScene() {
         setVisibleCount(prev => prev + 9);
     };
 
-    const filteredProjects = useMemo(() => {
-        const filtered = allProjectsData.filter(p => {
-            const matchesFilter = filter === "All" || p.type === filter;
-            const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
-            return matchesFilter && matchesSearch;
-        });
-        return filtered.slice(0, visibleCount).map(project => ({
-            ...project,
-            logo: getProjectLogo(project.title)
-        }));
-    }, [filter, searchQuery, visibleCount]);
+    const matchingProjects = useMemo(() => {
+        const query = searchQuery.toLowerCase();
+        return allProjectsData.filter(project =>
+            matchesProjectArea(project, filter) && project.title.toLowerCase().includes(query)
+        );
+    }, [filter, searchQuery]);
 
-    const getCount = (cat) => cat === "All" ? allProjectsData.length : allProjectsData.filter(p => p.type === cat).length;
-    const categories = ["All", "Corporate", "Tech", "Exclusive", "Beauty"];
+    const visibleProjects = matchingProjects.slice(0, visibleCount).map(project => ({
+        ...project,
+        logo: getProjectLogo(project.title)
+    }));
 
     return (
         <div className="page-wrapper bg-white">
@@ -122,23 +119,23 @@ function ProjectsScene() {
             <main ref={projectsRef} className="projects-container">
                 <div className="toolbar-visual">
                     <div className="filter-bar-editorial">
-                        {categories.map(cat => (
-                            <button key={cat} onClick={() => { setFilter(cat); setVisibleCount(9); }} className={`filter-link ${filter === cat ? 'active' : ''}`}>
-                                {projectCategoryLabels[cat]} <span className="count-sup">{getCount(cat)}</span>
+                        {projectAreaFilters.map(option => (
+                            <button type="button" key={option.id} aria-pressed={filter === option} onClick={() => { setFilter(option); setVisibleCount(9); }} className={`filter-link ${filter === option ? 'active' : ''}`}>
+                                {option.label}
                             </button>
                         ))}
                     </div>
                     <div className="search-container-visual">
                         <div className="search-glass">
                             <svg className="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            <input type="text" placeholder="Search by name..." className="search-input-visual" onChange={(e) => setSearchQuery(e.target.value)} />
+                            <input type="text" placeholder="Search by name..." className="search-input-visual" onChange={(e) => { setSearchQuery(e.target.value); setVisibleCount(9); }} />
                         </div>
                     </div>
                 </div>
 
                 <motion.div layout className="dynamic-grid-editorial">
                     <AnimatePresence mode='popLayout'>
-                        {filteredProjects.map((p, i) => ( // Adăugăm 'i' pentru index
+                        {visibleProjects.map((p, i) => ( // Adăugăm 'i' pentru index
                             <motion.div 
                                 key={`${p.id}-${p.link}`}
                                 layout
@@ -175,12 +172,8 @@ function ProjectsScene() {
                     </AnimatePresence>
                 </motion.div>
                 
-                {/* BUTTON DISAPPEARS LOGIC */}
-                {visibleCount < projectsData.filter(p => {
-                    const matchesFilter = filter === "All" || p.type === filter;
-                    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
-                    return matchesFilter && matchesSearch;
-                }).length && (
+                <p className="projects-empty-state" role="status" hidden={matchingProjects.length > 0}>{projectAreaEmptyMessage}</p>
+                {visibleCount < matchingProjects.length && (
                     <div className="view-more-container">
                         <button onClick={handleViewMore} className="view-more-btn">
                             Load More Projects

@@ -1614,3 +1614,9 @@ body .testimonial-slider-section .testimonial-quote,
         width: calc(100% - 32px);
     }
 }
+
+.projects-empty-state {
+    margin: 0 auto 48px;
+    text-align: center;
+    color: var(--projects-muted);
+}

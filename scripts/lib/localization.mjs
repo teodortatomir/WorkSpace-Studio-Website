@@ -26,6 +26,7 @@ const routeOverrides = {
   'projects/OMVPetrom/open-space.html': ['projects/omv-petrom/open-space/index.html', 'proiecte/omv-petrom/open-space/index.html'],
   'projects/OMVPetrom/cinema-library.html': ['projects/omv-petrom/cinema-library/index.html', 'proiecte/omv-petrom/cinema-library/index.html'],
   'projects/OMVPetrom/black-sea.html': ['projects/omv-petrom/black-sea/index.html', 'proiecte/omv-petrom/black-sea/index.html'],
+  'projects/TeraPlast/teraplast.html': ['projects/teraplast-romania/index.html', 'proiecte/teraplast-romania/index.html'],
   'projects-scene/proiecte.html': ['projects-gallery/index.html', 'galerie-proiecte/index.html'],
   'sustainability/index.html': ['sustainability/index.html', 'sustenabilitate/index.html'],
 };

@@ -1,12 +1,5 @@
-const projectCategoryLabels = {
-    All: /* i18n */ "All",
-    Corporate: /* i18n */ "Corporate",
-    Tech: /* i18n */ "Tech",
-    Exclusive: /* i18n */ "Exclusive",
-    Beauty: /* i18n */ "Beauty"
-};
-
 const projectLogoRules = [
+    [/^teraplast\b/i, "../logos-projects/teraplast-logo.svg", "TeraPlast"],
     [/^sanofi\b/i, "../logos-projects/sanofi-logo.png", "Sanofi"],
     [/^thinkproject\b/i, "../logos-projects/thinkproject-logo.png", "Thinkproject"],
     [/^hagag\b/i, "../logos-projects/hagag-logo.png", "HAGAG Development Europe"],

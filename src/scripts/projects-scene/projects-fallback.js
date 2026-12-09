@@ -1,7 +1,7 @@
 (function () {
     const root = document.getElementById("projects-root");
     if (!root) return;
-    const sceneUrl = new URL("ProjectsScene.jsx?v=20261208-omv-petrom", document.currentScript.src);
+    const sceneUrl = new URL("ProjectsScene.jsx?v=20261209-showroom-link", document.currentScript.src);
 
     const escapeHtml = (value) => String(value || "")
         .replace(/&/g, "&amp;")
@@ -13,7 +13,7 @@
         id: `cms-${index}-${entry.slug}`,
         title: entry.title,
         cat: entry.category || "Custom Project",
-        type: entry.projectType || "Corporate",
+        areaM2: entry.areaM2,
         img: entry.coverImage || "../projects-pictures/skytower-hero.jpg",
         link: entry.sourceLink || `../cms/entry.html?type=project&slug=${encodeURIComponent(entry.slug)}`
     }));
@@ -34,9 +34,8 @@
 
     function renderFallback(projectsData) {
         const allProjects = [...customProjects(), ...projectsData];
-        const categories = ["All", "Corporate", "Tech", "Exclusive", "Beauty"];
         const state = {
-            filter: "All",
+            filter: projectAreaFilters[0],
             query: "",
             visibleCount: 9
         };
@@ -66,6 +65,7 @@
                         </div>
                     </div>
                     <div class="dynamic-grid-editorial" data-project-grid></div>
+                    <p class="projects-empty-state" role="status" data-project-empty hidden>${escapeHtml(projectAreaEmptyMessage)}</p>
                     <div class="view-more-container" data-project-load-wrap>
                         <button class="view-more-btn" type="button" data-project-load>
                             Load More Projects
@@ -122,26 +122,22 @@
         const loadWrap = root.querySelector("[data-project-load-wrap]");
         const loadButton = root.querySelector("[data-project-load]");
 
-        const filteredProjects = () => allProjects.filter((project) => {
-            const matchesFilter = state.filter === "All" || project.type === state.filter;
-            const matchesSearch = project.title.toLowerCase().includes(state.query.toLowerCase());
-            return matchesFilter && matchesSearch;
-        });
-
-        const countFor = (category) => category === "All"
-            ? allProjects.length
-            : allProjects.filter((project) => project.type === category).length;
+        const emptyMessage = root.querySelector("[data-project-empty]");
 
         function renderFilters() {
-            filtersEl.innerHTML = categories.map((category) => `
-                <button class="filter-link ${state.filter === category ? "active" : ""}" type="button" data-filter="${escapeHtml(category)}">
-                    ${escapeHtml(projectCategoryLabels[category])} <span class="count-sup">${countFor(category)}</span>
+            filtersEl.innerHTML = projectAreaFilters.map(option => `
+                <button class="filter-link ${state.filter === option ? "active" : ""}" type="button" data-filter="${option.id}" aria-pressed="${state.filter === option}">
+                    ${escapeHtml(option.label)}
                 </button>
             `).join("");
         }
 
         function renderGrid() {
-            const matches = filteredProjects();
+            const query = state.query.toLowerCase();
+            const matches = allProjects.filter(project =>
+                matchesProjectArea(project, state.filter) && project.title.toLowerCase().includes(query)
+            );
+            emptyMessage.hidden = matches.length > 0;
             const visible = matches.slice(0, state.visibleCount);
 
             gridEl.innerHTML = visible.map((project) => {
@@ -171,7 +167,7 @@
         filtersEl.addEventListener("click", (event) => {
             const button = event.target.closest("[data-filter]");
             if (!button) return;
-            state.filter = button.dataset.filter;
+            state.filter = projectAreaFilters.find(option => option.id === button.dataset.filter);
             state.visibleCount = 9;
             renderFilters();
             renderGrid();

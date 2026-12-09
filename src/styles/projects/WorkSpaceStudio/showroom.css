@@ -1,0 +1,7 @@
+<!--@include {"file":"shared/styles/projects/jgv-family.css","values":{"project":"showroom"}} -->
+
+@media (min-width: 901px) {
+    .showroom-scope .scope-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -1,3 +1,9 @@
+@media (max-width: 1100px) {
+    .navbar .nav-center {
+        display: none !important;
+    }
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -252,10 +258,6 @@
 
     .nav-container {
         padding: 0 4% !important;
-    }
-
-    .nav-center {
-        display: none !important;
     }
 
     .nav-left,
