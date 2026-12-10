@@ -357,17 +357,10 @@ renderTeamDots();
 showTeamSlide(0);
 startTeamAutoplay();
 
-const syncPrimaryServiceHighlight = () => {
-    const designLink = document.querySelector(".design-nav .design-txt");
+if (window.location.hash === "#turn-key" && !document.body.classList.contains("turn-key-page")) {
     const turnKeyLink = document.querySelector(".design-nav .turnkey-txt");
-    const enteredViaTurnKey = window.location.hash === "#turn-key";
-
-    designLink?.classList.toggle("is-active", !enteredViaTurnKey);
-    turnKeyLink?.classList.toggle("is-active", enteredViaTurnKey);
-};
-
-syncPrimaryServiceHighlight();
-window.addEventListener("hashchange", syncPrimaryServiceHighlight);
+    if (turnKeyLink) window.location.replace(turnKeyLink.href);
+}
 
 if (window.location.hash === "#budget-centricity") {
     window.setTimeout(() => {

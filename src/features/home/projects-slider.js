@@ -5,13 +5,15 @@
                         const viewport = projectsSlider.querySelector('.projects-slider-viewport');
                         const prevBtn = projectsSlider.querySelector('[data-projects-prev]');
                         const nextBtn = projectsSlider.querySelector('[data-projects-next]');
+                        if (!track || !viewport || !prevBtn || !nextBtn || track.children.length === 0) return;
                         const originalCards = Array.from(track.children).map(card => card.cloneNode(true));
-                        if (!track || !viewport || !prevBtn || !nextBtn || originalCards.length === 0) return;
+                        const startIndex = Math.max(0, originalCards.findIndex(card => card.hasAttribute('data-projects-start')));
+                        const initialSliderIndex = originalCards.length + startIndex;
                         const mobileSliderQuery = window.matchMedia('(max-width: 768px)');
                         let isMobileSlider = mobileSliderQuery.matches;
 
                         let isSlidingProjects = false;
-                        let sliderIndex = originalCards.length;
+                        let sliderIndex = initialSliderIndex;
                         let pointerStartX = 0;
                         let pointerStartY = 0;
                         let pointerDeltaX = 0;
@@ -55,7 +57,7 @@
                             viewport.scrollLeft = 0;
                             track.style.transition = 'none';
                             track.style.transform = 'none';
-                            sliderIndex = originalCards.length;
+                            sliderIndex = initialSliderIndex;
                             cardStep = 0;
                             sliderPeek = 0;
                             isSlidingProjects = false;
@@ -92,7 +94,7 @@
                             });
                         };
 
-                        const getMobileLoopOffset = () => (originalCards.length * getProjectCardStep()) - getMobileCardInset();
+                        const getMobileLoopOffset = () => (initialSliderIndex * getProjectCardStep()) - getMobileCardInset();
 
                         const normalizeMobileProjectsScroll = () => {
                             if (!isMobileSlider || originalCards.length === 0) return;
@@ -202,7 +204,7 @@
                             ];
 
                             cardsForLoop.forEach(card => track.appendChild(card));
-                            sliderIndex = originalCards.length;
+                            sliderIndex = initialSliderIndex;
                             clearSlideResetTimer();
                             isSlidingProjects = false;
                             requestAnimationFrame(() => {
