@@ -19,6 +19,7 @@
     --surface-soft: #1b2530;
     --line-soft: rgba(255, 255, 255, 0.12);
     --section-uniform-bg: #0d1217;
+    --home-section-gutter: 48px;
     --feature-block-height: 330px;
     --feature-block-height-mobile: 220px;
     --section-cta-bg:

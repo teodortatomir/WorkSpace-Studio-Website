@@ -6,6 +6,8 @@
 .certification-preview { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 996 / 1400; background: #f6f3ee; overflow: hidden; }
 .certification-preview img { display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.3s ease; }
 .certification-preview:hover img { opacity: 0.85; }
+.certification-preview-landscape { width: min(100%, 480px); aspect-ratio: auto; background: transparent; }
+.certification-preview-landscape img { height: auto; }
 .certification-medal { aspect-ratio: 1; background: #fff; }
 .certification-medal img { height: auto; }
 .certification-caption { margin: 20px 0 0; color: var(--sustainability-muted); font-size: 1rem; }

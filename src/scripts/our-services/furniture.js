@@ -53,48 +53,31 @@ if (workspaceSlider) {
   const slides = workspaceSlider.querySelectorAll("[data-workspace-slide]");
   const previousButton = workspaceSlider.querySelector("[data-workspace-prev]");
   const nextButton = workspaceSlider.querySelector("[data-workspace-next]");
-  const dots = workspaceSlider.querySelectorAll(".furniture-slider-dots span");
+  const options = workspaceSlider.querySelectorAll("[data-workspace-select]");
   let activeIndex = 0;
-  let autoplayId;
-  let resizeId;
-
-  const setSliderHeight = () => {
-    const activeSlide = slides[activeIndex];
-    if (!activeSlide) return;
-    workspaceSlider.style.setProperty("--workspace-slider-height", `${activeSlide.scrollHeight}px`);
-  };
+  let autoplayTimer;
 
   const activateSlide = (index) => {
     activeIndex = (index + slides.length) % slides.length;
 
     slides.forEach((slide, slideIndex) => {
-      slide.classList.toggle("is-active", slideIndex === activeIndex);
+      const isActive = slideIndex === activeIndex;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
     });
 
-    dots.forEach((dot, dotIndex) => {
-      dot.classList.toggle("is-active", dotIndex === activeIndex);
+    options.forEach((option, optionIndex) => {
+      option.setAttribute("aria-pressed", String(optionIndex === activeIndex));
     });
 
-    window.requestAnimationFrame(setSliderHeight);
+    window.clearTimeout(autoplayTimer);
+    autoplayTimer = window.setTimeout(() => activateSlide(activeIndex + 1), 10000);
   };
 
-  const startAutoplay = () => {
-    window.clearInterval(autoplayId);
-    autoplayId = window.setInterval(() => activateSlide(activeIndex + 1), 7000);
-  };
-
-  const goToSlide = (index) => {
-    activateSlide(index);
-    startAutoplay();
-  };
-
-  previousButton?.addEventListener("click", () => goToSlide(activeIndex - 1));
-  nextButton?.addEventListener("click", () => goToSlide(activeIndex + 1));
-  window.addEventListener("resize", () => {
-    window.clearTimeout(resizeId);
-    resizeId = window.setTimeout(setSliderHeight, 120);
+  options.forEach((option, index) => {
+    option.addEventListener("click", () => activateSlide(index));
   });
-  window.addEventListener("load", setSliderHeight);
-  setSliderHeight();
-  startAutoplay();
+  previousButton?.addEventListener("click", () => activateSlide(activeIndex - 1));
+  nextButton?.addEventListener("click", () => activateSlide(activeIndex + 1));
+  activateSlide(0);
 }

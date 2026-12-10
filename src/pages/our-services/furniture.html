@@ -6,7 +6,7 @@
     <title>Furniture | Workspace Studio</title>
     <meta name="description" content="Furniture by Workspace Studio: 100+ partner brands, MillerKnoll certified dealer in Romania, and workplace furniture for workstations, meeting rooms, cafes, connecting spaces, and office pods.">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="furniture.css?v=brand-portfolio">
+    <link rel="stylesheet" href="furniture.css?v=workspace-slider-centered">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="furniture-page">
@@ -271,11 +271,26 @@
                 </div>
             </div>
 
-            <div class="furniture-workspace-slider furniture-reveal" data-workspace-slider>
-                <div class="furniture-workspace-slides">
-                    <article class="furniture-workspace-slide is-active" data-workspace-slide="0">
+            <div class="furniture-workspace-slider furniture-reveal" role="region" aria-label="Workspace types" data-workspace-slider>
+                <div class="furniture-slider-nav">
+                    <button class="furniture-slider-arrow" type="button" data-workspace-prev aria-label="Previous workspace type">
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                    <div class="furniture-slider-options" role="group" aria-label="Workspace types">
+                        <button class="furniture-slider-option" type="button" aria-controls="workspace-type-1" aria-pressed="true" data-workspace-select="0">Individual workstations</button>
+                        <button class="furniture-slider-option" type="button" aria-controls="workspace-type-2" aria-pressed="false" data-workspace-select="1">Meeting rooms</button>
+                        <button class="furniture-slider-option" type="button" aria-controls="workspace-type-3" aria-pressed="false" data-workspace-select="2">Cafeterias and social spaces</button>
+                        <button class="furniture-slider-option" type="button" aria-controls="workspace-type-4" aria-pressed="false" data-workspace-select="3">Connecting spaces</button>
+                        <button class="furniture-slider-option" type="button" aria-controls="workspace-type-5" aria-pressed="false" data-workspace-select="4">Office pods</button>
+                    </div>
+                    <button class="furniture-slider-arrow" type="button" data-workspace-next aria-label="Next workspace type">
+                        <span aria-hidden="true">›</span>
+                    </button>
+                </div>
+                <div class="furniture-workspace-slides" aria-live="polite">
+                    <article class="furniture-workspace-slide is-active" id="workspace-type-1" data-workspace-slide="0" aria-hidden="false">
                         <figure>
-                        <img loading="lazy" decoding="async" src="../furniture-photos/workspace-workstations.jpg" alt="Individual workstations with ergonomic task seating">
+                            <img loading="lazy" decoding="async" src="../furniture-photos/workspace-workstations.jpg" alt="Individual workstations with ergonomic task seating">
                         </figure>
                         <div class="furniture-workspace-copy">
                             <h3>Individual workstations</h3>
@@ -284,9 +299,9 @@
                         </div>
                     </article>
 
-                    <article class="furniture-workspace-slide" data-workspace-slide="1">
+                    <article class="furniture-workspace-slide" id="workspace-type-2" data-workspace-slide="1" aria-hidden="true">
                         <figure>
-                        <img loading="lazy" decoding="async" src="../furniture-photos/workspace-meeting-rooms.jpg" alt="Flexible meeting room furniture">
+                            <img loading="lazy" decoding="async" src="../furniture-photos/workspace-meeting-rooms.jpg" alt="Flexible meeting room furniture">
                         </figure>
                         <div class="furniture-workspace-copy">
                             <h3>Meeting rooms</h3>
@@ -295,9 +310,9 @@
                         </div>
                     </article>
 
-                    <article class="furniture-workspace-slide" data-workspace-slide="2">
+                    <article class="furniture-workspace-slide" id="workspace-type-3" data-workspace-slide="2" aria-hidden="true">
                         <figure>
-                        <img loading="lazy" decoding="async" src="../furniture-photos/workspace-cafeteria-social-spaces.jpg" alt="Cafeterias and social spaces furniture">
+                            <img loading="lazy" decoding="async" src="../furniture-photos/workspace-cafeteria-social-spaces.jpg" alt="Cafeterias and social spaces furniture">
                         </figure>
                         <div class="furniture-workspace-copy">
                             <h3>Cafeterias and social spaces</h3>
@@ -306,9 +321,9 @@
                         </div>
                     </article>
 
-                    <article class="furniture-workspace-slide" data-workspace-slide="3">
+                    <article class="furniture-workspace-slide" id="workspace-type-4" data-workspace-slide="3" aria-hidden="true">
                         <figure>
-                        <img loading="lazy" decoding="async" src="../furniture-photos/workspace-connecting-spaces.jpg" alt="Connecting spaces with soft seating">
+                            <img loading="lazy" decoding="async" src="../furniture-photos/workspace-connecting-spaces.jpg" alt="Connecting spaces with soft seating">
                         </figure>
                         <div class="furniture-workspace-copy">
                             <h3>Connecting spaces</h3>
@@ -316,31 +331,15 @@
                         </div>
                     </article>
 
-                    <article class="furniture-workspace-slide" data-workspace-slide="4">
+                    <article class="furniture-workspace-slide" id="workspace-type-5" data-workspace-slide="4" aria-hidden="true">
                         <figure>
-                        <img loading="lazy" decoding="async" src="../furniture-photos/workspace-office-pods.jpg" alt="Office pods and acoustic focus zones">
+                            <img loading="lazy" decoding="async" src="../furniture-photos/workspace-office-pods.jpg" alt="Office pods and acoustic focus zones">
                         </figure>
                         <div class="furniture-workspace-copy">
                             <h3>Office pods</h3>
                             <p>Open-plan offices solve for collaboration density but create a problem for everything that needs intimacy: a confidential call, a focused 90-minute task, a private one-on-one, a video call where being overheard is unacceptable. Acoustic phone booths and meeting pods (Framery and other manufacturers) provide privacy on demand, without the overhead of permanently building enclosed rooms. Intimacy when you need it, density when you don't.</p>
                         </div>
                     </article>
-                </div>
-
-                <div class="furniture-slider-nav">
-                    <button class="furniture-slider-arrow furniture-slider-arrow-prev" type="button" data-workspace-prev aria-label="Previous workspace type">
-                        <span aria-hidden="true">‹</span>
-                    </button>
-                    <div class="furniture-slider-dots" aria-hidden="true">
-                        <span class="is-active"></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <button class="furniture-slider-arrow furniture-slider-arrow-next" type="button" data-workspace-next aria-label="Next workspace type">
-                        <span aria-hidden="true">›</span>
-                    </button>
                 </div>
             </div>
         </section>
@@ -356,7 +355,7 @@
 
     <!--@include {"file":"components/footer/site-footer.html","values":{"root":"../"}} -->
 
-    <script src="furniture.js?v=20260612-scroll-type"></script>
+    <script src="furniture.js?v=workspace-slider-autoplay"></script>
     <script src="../menu-state.js?v=20260604-perf"></script>
 </body>
 </html>

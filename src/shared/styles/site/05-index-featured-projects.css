@@ -33,7 +33,7 @@
 }
 
 .ntgrate-services .services-header {
-    width: min(1500px, calc(100% - 96px));
+    width: calc(100% - 2 * var(--home-section-gutter));
     margin-bottom: 18px;
 }
 

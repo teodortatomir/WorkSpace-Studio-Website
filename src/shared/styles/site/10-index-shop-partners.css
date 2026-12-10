@@ -22,7 +22,7 @@
 .home-shop-shell {
     position: relative;
     z-index: 1;
-    width: min(1800px, calc(100% - 96px));
+    width: calc(100% - 2 * var(--home-section-gutter));
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1.9fr) minmax(320px, 0.9fr);
@@ -129,7 +129,7 @@
 }
 
 .home-partners-inner {
-    width: min(1500px, calc(100% - 96px));
+    width: calc(100% - 2 * var(--home-section-gutter));
     margin: 0 auto;
 }
 

@@ -9,17 +9,13 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
+    :root {
+        --home-section-gutter: 32px;
+    }
+
     .projects-equal-grid,
     .services-gallery-grid {
         grid-template-columns: 1fr;
-    }
-
-    .home-shop-shell {
-        width: calc(100% - 64px);
-    }
-
-    .home-partners-inner {
-        width: calc(100% - 64px);
     }
 
     .home-partners-grid {
@@ -35,6 +31,10 @@
 }
 
 @media (max-width: 768px) {
+    :root {
+        --home-section-gutter: 20px;
+    }
+
     html,
     body {
         scroll-behavior: auto;
@@ -114,10 +114,6 @@
 
     .home-partners-section {
         padding: 48px 0 58px;
-    }
-
-    .home-partners-inner {
-        width: calc(100% - 32px);
     }
 
     .home-partners-heading {
@@ -543,6 +539,10 @@
         line-height: 1.7;
     }
 
+    body.home-page .hero-desc {
+        display: none;
+    }
+
     .pivot-projects {
         padding: 44px 20px 38px;
     }
@@ -654,7 +654,6 @@
     }
 
     .services-gallery-grid {
-        width: calc(100% - 40px);
         margin: 0 auto;
         padding: 0;
         grid-template-columns: 1fr;
@@ -662,7 +661,6 @@
     }
 
     .ntgrate-services .services-header {
-        width: calc(100% - 40px);
         margin-bottom: 16px;
     }
 
@@ -699,7 +697,6 @@
     }
 
     .why-us-feature-shell {
-        width: calc(100% - 40px);
         grid-template-columns: 1fr;
         gap: 0;
     }
@@ -754,7 +751,6 @@
     }
 
     .about-feature-shell {
-        width: calc(100% - 40px);
         grid-template-columns: 1fr;
         gap: 0;
     }
@@ -795,7 +791,6 @@
     }
 
     .insights-feature-shell {
-        width: calc(100% - 40px);
         grid-template-columns: 1fr;
         gap: 0;
     }
@@ -824,7 +819,6 @@
     }
 
     .home-shop-shell {
-        width: calc(100% - 40px);
         grid-template-columns: 1fr;
         gap: 0;
     }

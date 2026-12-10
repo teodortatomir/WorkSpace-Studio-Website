@@ -27,7 +27,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-    width: min(1500px, calc(100% - 96px));
+    width: calc(100% - 2 * var(--home-section-gutter));
     margin: 0 auto;
     padding: 0;
 }
@@ -51,7 +51,7 @@ body.home-page .service-gallery-card {
 }
 
 .service-gallery-card {
-    aspect-ratio: 1 / 0.78;
+    aspect-ratio: 1 / 0.66;
 }
 
 .service-gallery-card:hover {
