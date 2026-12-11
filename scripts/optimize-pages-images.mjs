@@ -5,9 +5,21 @@ import { listFiles, projectRoot } from './lib/build.mjs';
 import { optimizeJpeg } from './lib/optimize-images.mjs';
 
 // Isolate publication output from a running development server rebuilding dist/.
+const build = path.join(projectRoot, 'dist');
 const output = path.join(projectRoot, '.pages-build');
+// The site uses the videos/ and furniture-photos/ assets. Keep these older
+// exports in public/ and dist/ without including them in the Pages artifact.
+const unpublishedAssets = new Set([
+  'furniturePhotos',
+  'video_montat_final.mp4',
+  'video_montat_final_fara_sunet.mp4',
+]);
 await rm(output, { recursive: true, force: true });
-await cp(path.join(projectRoot, 'dist'), output, { recursive: true, mode: constants.COPYFILE_FICLONE });
+await cp(build, output, {
+  recursive: true,
+  mode: constants.COPYFILE_FICLONE,
+  filter: source => !unpublishedAssets.has(path.relative(build, source)),
+});
 const files = await listFiles(output);
 const photos = files.filter(file => /\.jpe?g$/i.test(file));
 let cursor = 0;
