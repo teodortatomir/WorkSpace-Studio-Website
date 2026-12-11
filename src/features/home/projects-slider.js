@@ -6,7 +6,7 @@
                         const prevBtn = projectsSlider.querySelector('[data-projects-prev]');
                         const nextBtn = projectsSlider.querySelector('[data-projects-next]');
                         if (!track || !viewport || !prevBtn || !nextBtn || track.children.length === 0) return;
-                        const originalCards = Array.from(track.children).map(card => card.cloneNode(true));
+                        const originalCards = Array.from(track.children);
                         const startIndex = Math.max(0, originalCards.findIndex(card => card.hasAttribute('data-projects-start')));
                         const initialSliderIndex = originalCards.length + startIndex;
                         const mobileSliderQuery = window.matchMedia('(max-width: 768px)');
@@ -47,43 +47,35 @@
                             clearSlideResetTimer();
                             clearMobileScrollResetTimer();
                             clearSuppressClickTimer();
-                            track.innerHTML = '';
-                            [
-                                ...originalCards.map(card => card.cloneNode(true)),
-                                ...originalCards.map(card => card.cloneNode(true)),
-                                ...originalCards.map(card => card.cloneNode(true))
-                            ].forEach(card => track.appendChild(card));
-                            observeDeferredImages(track);
-                            viewport.scrollLeft = 0;
                             track.style.transition = 'none';
                             track.style.transform = 'none';
                             sliderIndex = initialSliderIndex;
-                            cardStep = 0;
+                            cardStep = getProjectCardStep();
                             sliderPeek = 0;
                             isSlidingProjects = false;
                             resetPointerState();
-                            requestAnimationFrame(() => {
-                                cardStep = getProjectCardStep();
-                                viewport.scrollLeft = getMobileLoopOffset();
-                                loadMobileProjectImagesNearViewport();
-                            });
+                            viewport.scrollLeft = (sliderIndex * cardStep) - getMobileCardInset();
+                            loadMobileProjectImagesNearViewport();
+                        };
+
+                        const loadProjectCardImages = (firstIndex, lastIndex) => {
+                            const cards = track.children;
+                            for (let index = Math.max(firstIndex, 0); index <= Math.min(lastIndex, cards.length - 1); index += 1) {
+                                cards[index].querySelectorAll('img[data-defer-src]').forEach(img => {
+                                    img.loading = 'eager';
+                                    loadDeferredImage(img);
+                                });
+                            }
                         };
 
                         const loadMobileProjectImagesNearViewport = () => {
                             if (!isMobileSlider) return;
-                            const cards = track.children;
                             const step = cardStep || getProjectCardStep();
-                            if (!cards.length || !step) return;
-
-                            const firstVisibleIndex = Math.max(Math.floor(viewport.scrollLeft / step) - 2, 0);
-                            const lastVisibleIndex = Math.min(
-                                Math.ceil((viewport.scrollLeft + viewport.clientWidth) / step) + 3,
-                                cards.length - 1
+                            if (!step) return;
+                            loadProjectCardImages(
+                                Math.floor(viewport.scrollLeft / step) - 2,
+                                Math.ceil((viewport.scrollLeft + viewport.clientWidth) / step) + 3
                             );
-
-                            for (let index = firstVisibleIndex; index <= lastVisibleIndex; index += 1) {
-                                cards[index]?.querySelectorAll('img[data-defer-src]').forEach(loadDeferredImage);
-                            }
                         };
 
                         const scheduleMobileProjectImageLoad = () => {
@@ -93,8 +85,6 @@
                                 loadMobileProjectImagesNearViewport();
                             });
                         };
-
-                        const getMobileLoopOffset = () => (initialSliderIndex * getProjectCardStep()) - getMobileCardInset();
 
                         const normalizeMobileProjectsScroll = () => {
                             if (!isMobileSlider || originalCards.length === 0) return;
@@ -194,23 +184,13 @@
                             track.style.transform = `translate3d(-${offset}px, 0, 0)`;
                         };
 
-                        const rebuildProjectsSlider = () => {
-                            track.innerHTML = '';
+                        const setupDesktopProjectsSlider = () => {
                             viewport.scrollLeft = 0;
-                            const cardsForLoop = [
-                                ...originalCards.map(card => card.cloneNode(true)),
-                                ...originalCards.map(card => card.cloneNode(true)),
-                                ...originalCards.map(card => card.cloneNode(true))
-                            ];
-
-                            cardsForLoop.forEach(card => track.appendChild(card));
                             sliderIndex = initialSliderIndex;
                             clearSlideResetTimer();
+                            clearMobileScrollResetTimer();
                             isSlidingProjects = false;
-                            requestAnimationFrame(() => {
-                                if (!measureProjectsSlider()) return;
-                                updateProjectsSlider(false);
-                            });
+                            if (measureProjectsSlider()) updateProjectsSlider(false);
                         };
 
                         const paintProjectsState = () => {
@@ -233,6 +213,11 @@
                         const updateProjectsSlider = (animate = true) => {
                             if (isMobileSlider) return;
                             if (!cardStep && !measureProjectsSlider()) return;
+                            const adjacentCards = Math.ceil(Math.max(sliderPeek, 0) / cardStep) + 1;
+                            loadProjectCardImages(
+                                sliderIndex - adjacentCards,
+                                sliderIndex + getMainVisibleCards() - 1 + adjacentCards
+                            );
                             setProjectsTransform(getBaseOffset(), animate);
                             paintProjectsState();
                         };
@@ -425,20 +410,25 @@
                                     if (isMobileSlider) {
                                         setupMobileProjectsSlider();
                                     } else {
-                                        rebuildProjectsSlider();
+                                        setupDesktopProjectsSlider();
                                     }
                                     return;
                                 }
-                                if (isMobileSlider) return;
-                                measureProjectsSlider();
-                                rebuildProjectsSlider();
+                                if (isMobileSlider) {
+                                    cardStep = getProjectCardStep();
+                                    loadMobileProjectImagesNearViewport();
+                                } else if (measureProjectsSlider()) {
+                                    updateProjectsSlider(false);
+                                }
                             });
                         });
 
+                        // Keep the same image elements when the layout crosses the mobile breakpoint.
+                        track.prepend(...originalCards.map(card => card.cloneNode(true)));
+                        track.append(...originalCards.map(card => card.cloneNode(true)));
                         if (isMobileSlider) {
                             setupMobileProjectsSlider();
                         } else {
-                            measureProjectsSlider();
-                            rebuildProjectsSlider();
+                            setupDesktopProjectsSlider();
                         }
                     }

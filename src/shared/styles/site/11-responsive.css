@@ -314,6 +314,8 @@
     }
 
     .menu-right-links {
+        display: flex;
+        flex-direction: column;
         flex-grow: 0;
         width: 100%;
         min-width: 0;
@@ -414,8 +416,6 @@
     }
 
     .menu-footer {
-        flex-direction: column;
-        align-items: flex-start;
         gap: 14px;
         margin-top: 24px;
         padding-top: 16px;
@@ -887,6 +887,8 @@
     }
 
     .menu-right-links {
+        display: flex;
+        flex-direction: column;
         flex-grow: 0;
         width: 100%;
         min-width: 0;

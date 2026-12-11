@@ -27,3 +27,23 @@ test('locale pages preserve counterpart links, shared assets and JavaScript iden
   assert.ok(output.get('en/insights/article-data.js').includes('"../../../publications/chair.jpg"'));
   assert.match(output.get('sitemap.xml'), /https:\/\/www\.workspaces\.ro\/ro\/contact\//);
 });
+
+test('overlay menus link to the same page in both languages', () => {
+  for (const footer of ['', '<div class="menu-footer"><div class="menu-socials"></div></div>']) {
+    const entries = new Map([
+      ['contact/contact.html', {
+        source: 'pages/contact/contact.html',
+        text: `<!doctype html><html lang="en"><head><title>Contact</title></head><body>
+          <div class="menu-right-content">${footer}</div></body></html>`,
+      }],
+    ]);
+    const output = localizeEntries(entries, { origin: 'https://www.workspaces.ro' });
+    for (const [locale, other] of [['ro', 'en'], ['en', 'ro']]) {
+      const page = output.get(`${locale}/contact/index.html`);
+      const menu = page.match(/<div class="menu-footer">.*?<\/span><\/div>/s)?.[0];
+      assert.ok(menu?.includes(`href="../../${other}/contact/" hreflang="${other}"`));
+      assert.match(menu, new RegExp(`hreflang="${locale}"[^>]+aria-current="page"`));
+      assert.equal(page.match(/class="menu-footer"/g).length, 1);
+    }
+  }
+});

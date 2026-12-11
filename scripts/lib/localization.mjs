@@ -151,6 +151,16 @@ function editHtml(source, context, fragment = false) {
         edits.push([insert, insert, context.head(canonical)]);
       }
       if (node.tagName === 'body') bodyOffset = location.startTag?.endOffset;
+      if (classes.includes('menu-footer') && location.endTag) {
+        const insert = location.endTag.startOffset;
+        edits.push([insert, insert, context.switcher]);
+      }
+      if (classes.includes('menu-right-content') && location.endTag &&
+          !node.childNodes.some(child => child.attrs?.some(attr =>
+            attr.name === 'class' && attr.value.split(/\s+/u).includes('menu-footer')))) {
+        const insert = location.endTag.startOffset;
+        edits.push([insert, insert, `<div class="menu-footer">${context.switcher}</div>`]);
+      }
       if (classes.some(value => ['nav-right', 'hero-nav-actions'].includes(value))) {
         const menu = node.childNodes.find(child => child.attrs?.some(attr =>
           attr.name === 'class' && attr.value.split(/\s+/u).some(value =>
@@ -245,6 +255,7 @@ function editJs(source, context) {
 const switcherCss = `<style>
 .site-language { display: inline-flex; align-items: center; flex: none; gap: 4px; margin-inline: 8px; white-space: nowrap; color: #fff; font: 600 12px/1.2 Manrope, Arial, sans-serif; letter-spacing: .04em; }
 .contact-nav-theme .site-language, .home-main-nav .site-language { color: #1f1a17; }
+.menu-footer .site-language { margin-inline: auto 0; color: #1f1a17; }
 .site-language a { color: inherit; text-decoration: none; padding-block: 10px; }
 .site-language a[aria-current] { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .site-language a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
